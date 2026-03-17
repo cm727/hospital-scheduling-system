@@ -1,0 +1,1 @@
+(self["webpackChunkhospital_registration_front_end"]=self["webpackChunkhospital_registration_front_end"]||[]).push([[598],{3598:function(n,t,e){"use strict";e.r(t);var l,o,u=e(1656),i=e(4238),r=e.n(i),s={},f=(0,u.A)(s,l,o,!1,null,null,null);"function"===typeof r()&&r()(f),t["default"]=f.exports},4238:function(){}}]);

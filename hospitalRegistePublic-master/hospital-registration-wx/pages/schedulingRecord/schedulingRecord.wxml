@@ -1,0 +1,79 @@
+<!--pages/schedulingRecord/schedulingRecord.wxml-->
+<view class="page-container">
+  <!-- 排班状态筛选 -->
+  <view class="section">
+    <view class="section-title">排班状态</view>
+    <scroll-view class="status-tabs" scroll-x>
+      <view 
+        wx:for="{{statusList}}" 
+        wx:key="value"
+        class="status-tab"
+        class="status-tab {{currentStatus === item.value ? 'active' : ''}}"
+        bindtap="selectStatus"
+        data-status="{{item.value}}"
+      >
+        {{item.label}}
+      </view>
+    </scroll-view>
+  </view>
+  
+  <!-- 排班记录 -->
+  <view class="section">
+    <view class="section-title">排班记录</view>
+    <view>
+      <view wx:if="{{loading}}">
+        <text>加载中...</text>
+      </view>
+      <view wx:elif="{{schedulingList.length === 0}}">
+        <text>暂无排班记录</text>
+      </view>
+      <view wx:else>
+        <view wx:for="{{schedulingList}}" wx:key="id" class="scheduling-item">
+          <view class="scheduling-header">
+            <view class="scheduling-date">{{item.date}}</view>
+            <view class="scheduling-status {{getStatusClass(item.status)}}">{{item.status}}</view>
+          </view>
+          <view class="scheduling-body">
+            <view class="scheduling-shift">班次：{{item.shiftType}}</view>
+            <view class="scheduling-department">科室：{{getDepartmentName(item.departmentId || 1)}}</view>
+          </view>
+          <view class="scheduling-footer">
+            <view class="scheduling-doctor">医生：{{item.doctorName || '张医生'}}</view>
+            <button wx:if="{{item.status === '待确认'}}" class="btn-secondary small" bindtap="confirmScheduling" data-item="{{item}}">
+              确认排班
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 排班统计 -->
+  <view class="section">
+    <view class="section-title">排班统计</view>
+    <view class="statistics-container">
+      <view class="statistic-item">
+        <view class="statistic-value">{{schedulingList.length}}</view>
+        <view class="statistic-label">总排班数</view>
+      </view>
+      <view class="statistic-item">
+        <view class="statistic-value">{{confirmedCount}}</view>
+        <view class="statistic-label">已确认</view>
+      </view>
+      <view class="statistic-item">
+        <view class="statistic-value">{{pendingCount}}</view>
+        <view class="statistic-label">待确认</view>
+      </view>
+      <view class="statistic-item">
+        <view class="statistic-value">{{nightShiftCount}}</view>
+        <view class="statistic-label">夜班数</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 快速操作 -->
+  <view class="quick-actions">
+    <button class="btn-primary" bindtap="applyForScheduling">申请排班</button>
+    <button class="btn-secondary" bindtap="viewScheduleCalendar">查看日历</button>
+  </view>
+</view>

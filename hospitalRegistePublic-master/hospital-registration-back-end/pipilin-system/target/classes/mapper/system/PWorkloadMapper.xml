@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pipilin.system.mapper.PWorkloadMapper">
+    <resultMap type="PWorkload" id="PWorkloadResult">
+        <id property="id" column="id" />
+        <result property="sectionId" column="section_id" />
+        <result property="sectionName" column="section_name" />
+        <result property="doctorId" column="doctor_id" />
+        <result property="doctorName" column="doctor_name" />
+        <result property="statisticsMonth" column="statistics_month" />
+        <result property="totalWorkload" column="total_workload" />
+        <result property="nightShiftCount" column="night_shift_count" />
+        <result property="nightShiftFee" column="night_shift_fee" />
+        <result property="totalFee" column="total_fee" />
+        <result property="remark" column="remark" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectPWorkloadVo">
+        select id, section_id, section_name, doctor_id, doctor_name, statistics_month, total_workload, night_shift_count, night_shift_fee, total_fee, remark, create_time, update_time from p_workload
+    </sql>
+
+    <select id="selectPWorkloadList" parameterType="PWorkload" resultMap="PWorkloadResult">
+        <include refid="selectPWorkloadVo" />
+        <where>
+            <if test="sectionId != null"> and section_id = #{sectionId}</if>
+            <if test="doctorId != null"> and doctor_id = #{doctorId}</if>
+            <if test="statisticsMonth != null  and statisticsMonth != ''"> and statistics_month = #{statisticsMonth}</if>
+        </where>
+    </select>
+
+    <select id="selectPWorkloadById" parameterType="Long" resultMap="PWorkloadResult">
+        <include refid="selectPWorkloadVo" />
+        where id = #{id}
+    </select>
+
+    <select id="selectPWorkloadByDoctorIdAndMonth" resultMap="PWorkloadResult">
+        <include refid="selectPWorkloadVo" />
+        where doctor_id = #{doctorId} and statistics_month = #{statisticsMonth}
+    </select>
+
+    <insert id="insertPWorkload" parameterType="PWorkload" useGeneratedKeys="true" keyProperty="id">
+        insert into p_workload
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="sectionId != null">section_id,</if>
+            <if test="sectionName != null and sectionName != ''">section_name,</if>
+            <if test="doctorId != null">doctor_id,</if>
+            <if test="doctorName != null and doctorName != ''">doctor_name,</if>
+            <if test="statisticsMonth != null and statisticsMonth != ''">statistics_month,</if>
+            <if test="totalWorkload != null">total_workload,</if>
+            <if test="nightShiftCount != null">night_shift_count,</if>
+            <if test="nightShiftFee != null">night_shift_fee,</if>
+            <if test="totalFee != null">total_fee,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="sectionId != null">#{sectionId},</if>
+            <if test="sectionName != null and sectionName != ''">#{sectionName},</if>
+            <if test="doctorId != null">#{doctorId},</if>
+            <if test="doctorName != null and doctorName != ''">#{doctorName},</if>
+            <if test="statisticsMonth != null and statisticsMonth != ''">#{statisticsMonth},</if>
+            <if test="totalWorkload != null">#{totalWorkload},</if>
+            <if test="nightShiftCount != null">#{nightShiftCount},</if>
+            <if test="nightShiftFee != null">#{nightShiftFee},</if>
+            <if test="totalFee != null">#{totalFee},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updatePWorkload" parameterType="PWorkload">
+        update p_workload
+        <trim prefix="set" suffixOverrides=",">
+            <if test="sectionId != null">section_id = #{sectionId},</if>
+            <if test="sectionName != null and sectionName != ''">section_name = #{sectionName},</if>
+            <if test="doctorId != null">doctor_id = #{doctorId},</if>
+            <if test="doctorName != null and doctorName != ''">doctor_name = #{doctorName},</if>
+            <if test="statisticsMonth != null and statisticsMonth != ''">statistics_month = #{statisticsMonth},</if>
+            <if test="totalWorkload != null">total_workload = #{totalWorkload},</if>
+            <if test="nightShiftCount != null">night_shift_count = #{nightShiftCount},</if>
+            <if test="nightShiftFee != null">night_shift_fee = #{nightShiftFee},</if>
+            <if test="totalFee != null">total_fee = #{totalFee},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePWorkloadById" parameterType="Long">
+        delete from p_workload where id = #{id}
+    </delete>
+
+    <delete id="deletePWorkloadByIds" parameterType="Long[]">
+        delete from p_workload where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

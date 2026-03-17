@@ -1,0 +1,38 @@
+# 后端依赖和编译产物
+/hospital-registration-back-end/**/target/
+/hospital-registration-back-end/**/.mvn/
+/hospital-registration-back-end/**/mvnw
+/hospital-registration-back-end/**/mvnw.cmd
+
+# 前端依赖和编译产物
+/hospital-registration-front-end/node_modules/
+/hospital-registration-front-end/dist/
+/hospital-registration-front-end/.env
+/hospital-registration-front-end/.env.local
+/hospital-registration-front-end/.env.*.local
+
+# 小程序依赖和编译产物
+/hospital-registration-wx/node_modules/
+/hospital-registration-wx/dist/
+/hospital-registration-wx/.env
+/hospital-registration-wx/.env.local
+/hospital-registration-wx/.env.*.local
+
+# IDE和编辑器文件
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+tmp/
+temp/

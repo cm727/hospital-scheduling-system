@@ -1,0 +1,77 @@
+<!--pages/registrationDetail/registrationDetail.wxml-->
+<view class="page-container">
+  <!-- 医生信息 -->
+  <view class="doctor-info">
+    <image src="{{doctorInfo.avatar}}" mode="aspectFit" class="doctor-avatar" />
+    <view class="doctor-details">
+      <view class="doctor-name">{{doctorInfo.name}}</view>
+      <view class="doctor-title">{{doctorInfo.title}}</view>
+      <view class="doctor-department">{{doctorInfo.departmentName}}</view>
+    </view>
+  </view>
+  
+  <!-- 排班信息 -->
+  <view class="section">
+    <view class="section-title">排班信息</view>
+    <view class="scheduling-info">
+      <view class="date-picker">
+        <text class="date-label">选择日期：</text>
+        <picker mode="date" value="{{selectedDate}}" start="{{startDate}}" end="{{endDate}}" bindchange="bindDateChange">
+          <view class="date-value">{{selectedDate}}</view>
+        </picker>
+      </view>
+      
+      <view class="time-slots">
+        <text class="time-label">选择时间段：</text>
+        <view class="time-slot-list">
+          <view 
+            wx:for="{{timeSlots}}" 
+            wx:key="id"
+            class="time-slot {{selectedTimeSlot === item.id ? 'active' : ''}}"
+            bindtap="selectTimeSlot"
+            data-time-slot-id="{{item.id}}"
+          >
+            <view class="time-slot-text">{{item.timeSlot}}</view>
+            <view class="time-slot-status">{{item.currentNumber}}/{{item.maxNumber}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 就诊人信息 -->
+  <view class="section">
+    <view class="section-title">就诊人信息</view>
+    <view class="visitor-info">
+      <view class="visitor-item" bindtap="goToChooseVisitor">
+        <view class="visitor-label">选择就诊人</view>
+        <view class="visitor-value">{{selectedVisitor.name || '请选择'}}</view>
+        <view class="visitor-arrow">›</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 挂号费用 -->
+  <view class="section">
+    <view class="section-title">挂号费用</view>
+    <view class="fee-info">
+      <view class="fee-item">
+        <view class="fee-label">挂号费</view>
+        <view class="fee-value">¥{{registrationFee}}</view>
+      </view>
+      <view class="fee-item">
+        <view class="fee-label">诊疗费</view>
+        <view class="fee-value">¥{{consultationFee}}</view>
+      </view>
+      <view class="fee-item total">
+        <view class="fee-label">总计</view>
+        <view class="fee-value total">¥{{totalFee}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 提交按钮 -->
+  <view class="submit-btn" bindtap="submitRegistration">
+    确认挂号
+  </view>
+</view>

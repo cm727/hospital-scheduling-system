@@ -1,0 +1,227 @@
+/* pages/schedulingRecord/schedulingRecord.wxss */
+.page-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.section {
+  background: white;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.status-tabs {
+  display: flex;
+  padding: 16px 20px;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.status-tab {
+  padding: 8px 16px;
+  background-color: #f5f5f5;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.status-tab.active {
+  background-color: #1976D2;
+  color: white;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  color: #999;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.empty-text {
+  font-size: 14px;
+}
+
+.scheduling-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.scheduling-item {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.scheduling-item:last-child {
+  border-bottom: none;
+}
+
+.scheduling-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.scheduling-date {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+}
+
+.scheduling-status {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.scheduling-status.status-confirmed {
+  background-color: #E8F5E9;
+  color: #4CAF50;
+}
+
+.scheduling-status.status-pending {
+  background-color: #FFF3E0;
+  color: #FF9800;
+}
+
+.scheduling-status.status-rejected {
+  background-color: #FFEBEE;
+  color: #F44336;
+}
+
+.scheduling-body {
+  margin-bottom: 12px;
+}
+
+.scheduling-shift {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.scheduling-department {
+  font-size: 14px;
+  color: #666;
+}
+
+.scheduling-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.scheduling-doctor {
+  font-size: 13px;
+  color: #999;
+}
+
+.btn-secondary.small {
+  padding: 6px 12px;
+  font-size: 12px;
+  background-color: #f5f5f5;
+  color: #333;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.statistics-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.statistic-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.statistic-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1976D2;
+  margin-bottom: 4px;
+}
+
+.statistic-label {
+  font-size: 12px;
+  color: #666;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+}
+
+.quick-actions button {
+  flex: 1;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.quick-actions .btn-primary {
+  background-color: #1976D2;
+  color: white;
+  border: none;
+}
+
+.quick-actions .btn-secondary {
+  background-color: #f5f5f5;
+  color: #333;
+  border: 1px solid #e0e0e0;
+}
+
+/* 滚动条样式 */
+.status-tabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.status-tabs::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+.status-tabs::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 2px;
+}
+
+.status-tabs::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

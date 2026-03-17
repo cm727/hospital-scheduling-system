@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pipilin.system.mapper.PCollectMapper">
+    <!-- 基础CRUD操作 -->
+    <select id="selectPCollectById" parameterType="Long" resultType="com.pipilin.system.domain.PCollect">
+        select * from p_collect where id = #{id}
+    </select>
+    
+    <select id="selectPCollectList" parameterType="com.pipilin.system.domain.PCollect" resultType="com.pipilin.system.domain.PCollect">
+        select * from p_collect
+        <where>
+            <if test="userId != null">
+                and user_id = #{userId}
+            </if>
+            <if test="deptId != null">
+                and dept_id = #{deptId}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+    
+    <insert id="insertPCollect" parameterType="com.pipilin.system.domain.PCollect">
+        insert into p_collect
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="collectType != null">collect_type,</if>
+            <if test="collectTarget != null">collect_target,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="collectType != null">#{collectType},</if>
+            <if test="collectTarget != null">#{collectTarget},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+    
+    <update id="updatePCollect" parameterType="com.pipilin.system.domain.PCollect">
+        update p_collect
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="collectType != null">collect_type = #{collectType},</if>
+            <if test="collectTarget != null">collect_target = #{collectTarget},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+    
+    <delete id="deletePCollectById" parameterType="Long">
+        delete from p_collect where id = #{id}
+    </delete>
+    
+    <delete id="deletePCollectByIds" parameterType="Long">
+        delete from p_collect where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,68 @@
+<!--pages/my/my.wxml-->
+<view class="page-container">
+  <!-- 用户信息 -->
+  <view class="user-info">
+    <image src="{{userInfo.avatar}}" mode="aspectFit" class="user-avatar" />
+    <view class="user-details">
+      <view class="user-name">{{userInfo.name}}</view>
+      <view class="user-phone">{{userInfo.phone}}</view>
+    </view>
+    <view class="user-arrow" bindtap="goToUserInfo">›</view>
+  </view>
+  
+  <!-- 功能列表 -->
+  <view class="section">
+    <view class="section-title">就诊服务</view>
+    <view class="function-list">
+      <view class="function-item" bindtap="goToRegistrationRecord">
+        <view class="function-icon">📋</view>
+        <view class="function-text">挂号记录</view>
+        <view class="function-arrow">›</view>
+      </view>
+      <view class="function-item" bindtap="goToSchedulingRecord">
+        <view class="function-icon">📅</view>
+        <view class="function-text">排班记录</view>
+        <view class="function-arrow">›</view>
+      </view>
+      <view class="function-item" bindtap="goToPayRecord">
+        <view class="function-icon">💳</view>
+        <view class="function-text">缴费记录</view>
+        <view class="function-arrow">›</view>
+      </view>
+      <view class="function-item" bindtap="goToInspectionReport">
+        <view class="function-icon">📊</view>
+        <view class="function-text">检查报告</view>
+        <view class="function-arrow">›</view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="section">
+    <view class="section-title">个人管理</view>
+    <view class="function-list">
+      <view class="function-item" bindtap="goToMyVisitors">
+        <view class="function-icon">👥</view>
+        <view class="function-text">我的就诊人</view>
+        <view class="function-arrow">›</view>
+      </view>
+      <view class="function-item" bindtap="goToCollectRecord">
+        <view class="function-icon">⭐</view>
+        <view class="function-text">收藏记录</view>
+        <view class="function-arrow">›</view>
+      </view>
+      <view class="function-item" bindtap="goToEvaluateRecord">
+        <view class="function-icon">⭐</view>
+        <view class="function-text">评价记录</view>
+        <view class="function-arrow">›</view>
+      </view>
+      <view class="function-item" bindtap="goToSettings">
+        <view class="function-icon">⚙️</view>
+        <view class="function-text">设置</view>
+        <view class="function-arrow">›</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="logout">退出登录</view>
+</view>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pipilin.system.mapper.PSectionMapper">
+    <!-- 查询科室列表 -->
+    <select id="selectPSectionList" parameterType="com.pipilin.system.domain.PSection" resultType="com.pipilin.system.domain.PSection">
+        select section_id as sectionId, section_name as sectionName, section_desc as sectionDesc, status, create_by as createBy, create_time as createTime, update_by as updateBy, update_time as updateTime from p_section
+        <where>
+            <if test="sectionName != null and sectionName != ''">
+                and section_name like concat('%', #{sectionName}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                and status = #{status}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <!-- 查询科室详情 -->
+    <select id="selectPSectionById" parameterType="Long" resultType="com.pipilin.system.domain.PSection">
+        select section_id as sectionId, section_name as sectionName, section_desc as sectionDesc, status, create_by as createBy, create_time as createTime, update_by as updateBy, update_time as updateTime from p_section where section_id = #{id}
+    </select>
+
+    <!-- 新增科室 -->
+    <insert id="insertPSection" parameterType="com.pipilin.system.domain.PSection">
+        insert into p_section (section_name, section_desc, status)
+        values (#{sectionName}, #{sectionDesc}, #{status})
+    </insert>
+
+    <!-- 修改科室 -->
+    <update id="updatePSection" parameterType="com.pipilin.system.domain.PSection">
+        update p_section
+        <set>
+            <if test="sectionName != null and sectionName != ''">
+                section_name = #{sectionName},
+            </if>
+            <if test="sectionDesc != null and sectionDesc != ''">
+                section_desc = #{sectionDesc},
+            </if>
+            <if test="status != null and status != ''">
+                status = #{status},
+            </if>
+            <if test="updateBy != null and updateBy != ''">
+                update_by = #{updateBy},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime}
+            </if>
+        </set>
+        where section_id = #{sectionId}
+    </update>
+
+    <!-- 删除科室 -->
+    <delete id="deletePSectionById" parameterType="Long">
+        delete from p_section where section_id = #{id}
+    </delete>
+
+    <!-- 批量删除科室 -->
+    <delete id="deletePSectionByIds" parameterType="Long[]">
+        delete from p_section where section_id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

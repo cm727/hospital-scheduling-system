@@ -1,0 +1,378 @@
+# 项目相关配置
+pipilin:
+  # 名称
+  name: pipilin
+  # 版本
+  version: 3.8.5
+  # 版权年份
+  copyrightYear: 2025
+  # 实例演示开关
+  demoEnabled: false
+  # 文件路径 示例（ Windows配置D:/pipilin/uploadPath，Linux配置 /home/pipilin/uploadPath）
+  profile: D:/hospital-registration/uploadPath
+  # 获取ip地址开关
+  addressEnabled: false
+
+# 开发环境配置
+server:
+  # 服务器的HTTP端口，默认为8080
+  port: 8080
+  servlet:
+    # 应用的访问路径
+    context-path: /
+  tomcat:
+    # tomcat的URI编码
+    uri-encoding: UTF-8
+    # 连接池最大连接数
+    max-threads: 500
+    # 连接池最小空闲连接数
+    min-spare-threads: 20
+
+# 日志配置
+logging:
+  level:
+    com.pipilin: info
+    org.springframework: warn
+    org.springframework.security: debug
+    com.pipilin.system.mapper: debug
+
+# Spring配置
+spring:
+  # 资源信息
+  messages:
+    # 国际化资源文件路径
+    basename: i18n/messages
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  # profiles:
+  #   active: dev
+  # 文件上传
+  servlet:
+    multipart:
+      # 单个文件大小
+      max-file-size: 50MB
+      # 设置总上传的文件大小
+      max-request-size: 100MB
+  # redis 配置
+  redis:
+    # 地址
+    host: localhost
+    # 端口，默认为6379
+    port: 6379
+    # 密码
+    password:
+    # 数据库索引
+    database: 1
+    # 连接超时时间
+    timeout: 5s
+    lettuce:
+      pool:
+        # 连接池最大连接数
+        max-active: 100
+        # 连接池最大阻塞等待时间
+        max-wait: 10000ms
+        # 连接池中的最大空闲连接
+        max-idle: 20
+        # 连接池中的最小空闲连接
+        min-idle: 5
+  # SQL初始化配置
+  sql:
+    init:
+      enabled: false
+  # 数据源配置
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    druid:
+      # 主库数据源
+      master:
+        url: jdbc:mysql://localhost:3306/hospital_registration?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+        username: root
+        password: cmr20030420
+      # 从库数据源
+      slave:
+        # 从数据源开关/默认关闭
+        enabled: false
+        url:
+        username:
+        password:
+      # 初始连接数
+      initialSize: 5
+      # 最小连接池数量
+      minIdle: 10
+      # 最大连接池数量
+      maxActive: 200
+      # 配置获取连接等待超时的时间
+      maxWait: 60000
+      # 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒
+      timeBetweenEvictionRunsMillis: 60000
+      # 配置一个连接在池中最小生存的时间，单位是毫秒
+      minEvictableIdleTimeMillis: 300000
+      # 配置一个连接在池中最大生存的时间，单位是毫秒
+      maxEvictableIdleTimeMillis: 900000
+      # 配置检测连接是否有效
+      validationQuery: SELECT 1 FROM DUAL
+      testWhileIdle: true
+      testOnBorrow: false
+      testOnReturn: false
+      webStatFilter:
+        enabled: true
+      statViewServlet:
+        enabled: true
+        # 设置白名单，不填则允许所有访问
+        allow: 127.0.0.1
+        url-pattern: /druid/*
+        # 控制台管理用户名和密码
+        login-username: hospital_admin
+        login-password: Hospital@2025
+      filter:
+        stat:
+          enabled: true
+          # 慢SQL记录
+          log-slow-sql: true
+          slow-sql-millis: 2000
+          merge-sql: true
+        wall:
+          config:
+            multi-statement-allow: false
+
+# MyBatis配置
+mybatis:
+  # 搜索指定包别名
+  typeAliasesPackage: com.pipilin.**.domain
+  # 配置mapper的扫描
+  mapperLocations: classpath*:mapper/**/*Mapper.xml
+  # 加载全局的配置文件
+  configLocation: classpath:mybatis/mybatis-config.xml
+
+# MyBatis-Plus配置
+mybatis-plus:
+  # 关闭MP3.0自带的banner
+  global-config:
+    banner: false
+  # 配置Mapper映射路径
+  mapper-locations: classpath*:mapper/**/*Mapper.xml
+  # 配置MyBatis数据返回类型别名（默认别名是类名）
+  type-aliases-package: com.pipilin.**.domain
+
+# 分页插件配置
+pagehelper:
+  helperDialect: mysql
+  reasonable: true
+  supportMethodsArguments: true
+  params: count=countSql
+
+# 验证码配置
+captcha:
+  # 验证码类型 math 数组计算 char 字符验证
+  type: char
+  # 验证码过期时间（分钟）
+  expiration: 5
+  # 验证码内容长度
+  length: 4
+  # 验证码宽度
+  width: 120
+  # 验证码高度
+  height: 40
+  # 验证码字体
+  font-name: Arial
+  # 验证码字体大小
+  font-size: 28
+
+# 安全配置
+security:
+  # 验证码开关
+  captchaEnabled: true
+  # 验证码类型 math 数组计算 char 字符验证
+  captchaType: char
+  # 登录图形验证码缓存
+  loginCode:
+    codeType: char
+    expireIn: 300
+  # 令牌配置
+  token:
+    # 令牌自定义标识
+    header: Authorization
+    # 令牌密钥
+    secret: 3c6e0b8a9c1e3f5a7b9d2e4f6a8b0c2e4f6a8b0c2e4f6a8b0c2e4f6a8b0c2e4f
+    # 令牌有效期（默认30分钟）
+    expireTime: 60
+    # 刷新令牌有效期（默认7天）
+    refreshTime: 10080
+
+# 令牌配置（兼容旧代码）
+token:
+  # 令牌自定义标识
+  header: Authorization
+  # 令牌密钥
+  secret: 3c6e0b8a9c1e3f5a7b9d2e4f6a8b0c2e4f6a8b0c2e4f6a8b0c2e4f6a8b0c2e4f
+  # 令牌有效期（默认30分钟）
+  expireTime: 60
+
+# Swagger配置
+swagger:
+  # 是否开启swagger
+  enabled: true
+  # 请求前缀
+  pathMapping: /
+  # 标题
+  title: 医院预约挂号系统
+  # 描述
+  description: 医院预约挂号系统接口文档
+  # 版本
+  version: 1.0.0
+  # 许可证
+  license: Apache License, Version 2.0
+  # 许可证URL
+  licenseUrl: https://www.apache.org/licenses/LICENSE-2.0.html
+  # 服务条款URL
+  termsOfServiceUrl:
+  contact:
+    # 联系人
+    name: 医院预约系统开发团队
+    # 联系人URL
+    url:
+    # 联系人email
+    email: hospital@example.com
+  # 全局统一鉴权配置
+  globalAuthorization:
+    # 鉴权策略
+    auth-req: true
+    # 鉴权header名
+    auth-header: Authorization
+    # 鉴权header值
+    auth-header-value: Bearer
+  # 忽略的URL
+  ignoreUrls:
+    - /login
+    - /logout
+    - /captcha/captchaImage
+    - /common/download
+    - /common/download/resource
+    - /common/download/picture
+    - /doc.html
+    - /swagger-ui.html
+    - /swagger-resources/**
+    - /webjars/**
+    - /*/api-docs
+    - /druid/**
+    - /registration/**
+
+# 文件存储配置
+file:
+  # 存储类型 local minio aliyun
+  type: local
+  # 本地存储配置
+  local:
+    # 本地文件路径
+    path: D:/hospital-registration/uploadPath
+  # MinIO配置
+  minio:
+    endpoint:
+    accessKey:
+    secretKey:
+    bucketName:
+  # 阿里云OSS配置
+  aliyun:
+    endpoint:
+    accessKeyId:
+    accessKeySecret:
+    bucketName:
+    domain:
+
+# 代码生成配置
+gen:
+  # 作者
+  author: hospital-dev
+  # 生成包路径
+  packageName: com.pipilin
+  # 自动去除表前缀，默认是false
+  autoRemovePre: true
+  # 表前缀（生成类名不会包含表前缀，多个用逗号分隔）
+  tablePrefix: sys_,gen_,p_
+  # 生成表的字段名称类型转换映射
+  typeConvertMap:
+    tinyint: Integer
+    smallint: Integer
+    mediumint: Integer
+    int: Integer
+    integer: Integer
+    bigint: Long
+    float: Float
+    double: Double
+    decimal: BigDecimal
+    varchar: String
+    char: String
+    text: String
+    mediumtext: String
+    longtext: String
+    date: Date
+    datetime: Date
+    timestamp: Date
+    time: Date
+    year: Date
+    blob: byte[]
+    tinyblob: byte[]
+    mediumblob: byte[]
+    longblob: byte[]
+    bit: Boolean
+    boolean: Boolean
+    enum: String
+    set: String
+    json: String
+    binary: byte[]
+    varbinary: byte[]
+    geometry: String
+    point: String
+    linestring: String
+    polygon: String
+    multipoint: String
+    multilinestring: String
+    multipolygon: String
+    geometrycollection: String
+
+# 用户配置
+user:
+  # 密码最大重试次数
+  password:
+    maxRetryCount: 5
+    lockTime: 10
+
+# 日志配置
+log:
+  # 日志类型 0 控制台 1 文件 2 数据库
+  type: 1
+  # 日志级别
+  level: info
+  # 文件日志配置
+  file:
+    # 日志文件路径
+    path: D:/hospital-registration/logs
+    # 日志文件名称
+    name: hospital-registration.log
+    # 日志文件大小（MB）
+    max-size: 50
+    # 日志文件保存天数
+    max-history: 15
+    # 日志文件总大小（MB）
+    total-size-cap: 1024
+    # 日志文件压缩
+    compress: true
+  # 数据库日志配置
+  database:
+    # 是否启用
+    enabled: false
+    # 日志表名
+    table-name: sys_log
+    # 日志存储天数
+    save-days: 30
+
+# XSS配置
+xss:
+  # 是否启用XSS过滤
+  enabled: true
+  # 排除的路径
+  excludes: /system/notice,/system/menu,/system/post,/system/dict,/monitor/server,/monitor/cache,/common/download,/common/download/resource,/common/download/picture,/login,/logout,/captcha/captchaImage,/druid/**
+  # URL匹配模式
+  urlPatterns: /*

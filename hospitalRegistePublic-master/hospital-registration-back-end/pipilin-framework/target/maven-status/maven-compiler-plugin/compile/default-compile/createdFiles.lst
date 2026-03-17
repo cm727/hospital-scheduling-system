@@ -1,0 +1,12 @@
+com\pipilin\framework\web\domain\server\Sys.class
+com\pipilin\framework\config\ApplicationConfig.class
+com\pipilin\framework\config\properties\DruidProperties.class
+com\pipilin\framework\config\CaptchaConfig.class
+com\pipilin\framework\security\context\AuthenticationContextHolder.class
+com\pipilin\framework\datasource\DynamicDataSource.class
+com\pipilin\framework\web\domain\server\SysFile.class
+com\pipilin\framework\config\SwaggerWebMvcConfig.class
+com\pipilin\framework\config\KaptchaTextCreator.class
+com\pipilin\framework\config\FastJson2JsonRedisSerializer.class
+com\pipilin\framework\datasource\DynamicDataSourceContextHolder.class
+com\pipilin\framework\config\RedisConfig.class

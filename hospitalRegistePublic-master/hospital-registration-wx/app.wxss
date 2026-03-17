@@ -1,0 +1,418 @@
+/* app.wxss */
+
+/* 全局样式 */
+.page-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 20rpx;
+}
+
+.section {
+  background: white;
+  margin-top: 10rpx;
+  padding: 20rpx;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+  color: #333;
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx 0;
+  color: #999;
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 80rpx 0;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 60rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 14px;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background-color: #1976D2;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 15rpx;
+  font-size: 16px;
+  text-align: center;
+  margin: 10rpx 0;
+}
+
+.btn-secondary {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 15rpx;
+  font-size: 16px;
+  text-align: center;
+  margin: 10rpx 0;
+}
+
+.btn-secondary.small {
+  padding: 10rpx 20rpx;
+  font-size: 14px;
+}
+
+/* 列表样式 */
+.doctor-list,
+.scheduling-list,
+.registration-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.doctor-item,
+.scheduling-item,
+.registration-item {
+  display: flex;
+  flex-direction: column;
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.doctor-item:last-child,
+.scheduling-item:last-child,
+.registration-item:last-child {
+  border-bottom: none;
+}
+
+/* 医生信息 */
+.doctor-info {
+  flex: 1;
+  margin-left: 15rpx;
+}
+
+.doctor-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5rpx;
+}
+
+.doctor-title {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5rpx;
+}
+
+.doctor-department {
+  font-size: 14px;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.doctor-schedule {
+  display: flex;
+  align-items: center;
+}
+
+.schedule-tag {
+  background-color: #E3F2FD;
+  color: #1976D2;
+  padding: 3rpx 10rpx;
+  border-radius: 10rpx;
+  font-size: 12px;
+  margin-right: 10rpx;
+}
+
+.schedule-time {
+  font-size: 12px;
+  color: #999;
+}
+
+/* 排班信息 */
+.scheduling-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.scheduling-date {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.scheduling-status {
+  padding: 3rpx 10rpx;
+  border-radius: 10rpx;
+  font-size: 12px;
+}
+
+.status-confirmed {
+  background-color: #E8F5E8;
+  color: #4CAF50;
+}
+
+.status-pending {
+  background-color: #FFF3E0;
+  color: #FF9800;
+}
+
+.status-rejected {
+  background-color: #FFEBEE;
+  color: #F44336;
+}
+
+.scheduling-body {
+  margin-bottom: 10rpx;
+}
+
+.scheduling-shift,
+.scheduling-department,
+.scheduling-doctor {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5rpx;
+}
+
+.scheduling-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 挂号信息 */
+.registration-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.registration-hospital {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.registration-status {
+  padding: 3rpx 10rpx;
+  border-radius: 10rpx;
+  font-size: 12px;
+  background-color: #E3F2FD;
+  color: #1976D2;
+}
+
+.registration-body {
+  margin-bottom: 10rpx;
+}
+
+.registration-doctor,
+.registration-time {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5rpx;
+}
+
+.registration-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.registration-id {
+  font-size: 12px;
+  color: #999;
+}
+
+/* 箭头图标 */
+.arrow-icon {
+  font-size: 20px;
+  color: #999;
+}
+
+/* 科室标签 */
+.department-tabs {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 10rpx;
+}
+
+.department-tab {
+  padding: 10rpx 20rpx;
+  margin-right: 10rpx;
+  border-radius: 20rpx;
+  background-color: #f0f0f0;
+  font-size: 14px;
+  color: #666;
+}
+
+.department-tab.active {
+  background-color: #1976D2;
+  color: white;
+}
+
+/* 状态标签 */
+.status-tabs {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 10rpx;
+}
+
+.status-tab {
+  padding: 10rpx 20rpx;
+  margin-right: 10rpx;
+  border-radius: 20rpx;
+  background-color: #f0f0f0;
+  font-size: 14px;
+  color: #666;
+}
+
+.status-tab.active {
+  background-color: #1976D2;
+  color: white;
+}
+
+/* 统计信息 */
+.statistics-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.statistic-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15rpx;
+  background-color: #f9f9f9;
+  border-radius: 10rpx;
+  margin: 10rpx;
+  flex: 1;
+  min-width: 120rpx;
+}
+
+.statistic-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1976D2;
+  margin-bottom: 5rpx;
+}
+
+.statistic-label {
+  font-size: 14px;
+  color: #666;
+}
+
+/* 快速操作 */
+.quick-actions {
+  display: flex;
+  padding: 20rpx;
+  background-color: white;
+  margin-top: 10rpx;
+}
+
+.quick-actions button {
+  flex: 1;
+  margin: 0 10rpx;
+}
+
+/* 用户信息 */
+.user-info {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #1976D2;
+  color: white;
+}
+
+.user-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  border: 2rpx solid white;
+}
+
+.user-details {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.user-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5rpx;
+}
+
+.user-phone {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.user-arrow {
+  font-size: 20px;
+}
+
+/* 功能列表 */
+.function-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.function-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.function-item:last-child {
+  border-bottom: none;
+}
+
+.function-icon {
+  font-size: 24px;
+  margin-right: 20rpx;
+}
+
+.function-text {
+  flex: 1;
+  font-size: 16px;
+  color: #333;
+}
+
+.function-arrow {
+  font-size: 20px;
+  color: #999;
+}
+
+/* 退出登录按钮 */
+.logout-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30rpx 20rpx;
+  padding: 20rpx;
+  background-color: white;
+  border-radius: 10rpx;
+  font-size: 16px;
+  color: #F44336;
+  border: 1rpx solid #F44336;
+}

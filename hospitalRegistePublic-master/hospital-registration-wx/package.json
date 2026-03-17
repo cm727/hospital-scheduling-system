@@ -1,0 +1,43 @@
+{
+  "name": "hospital-registration-wx",
+  "version": "1.0.0",
+  "description": "医院挂号系统微信小程序",
+  "main": "main.js",
+  "scripts": {
+    "dev": "vue-cli-service serve",
+    "build": "vue-cli-service build",
+    "dev:mp-weixin": "npx @vue/cli-service uni-build --mode development --platform mp-weixin",
+    "build:mp-weixin": "npx @vue/cli-service uni-build --mode production --platform mp-weixin"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "^2.0.2-4080720251210002",
+    "uview-ui": "^2.0.31",
+    "vue": "^2.6.14",
+    "vue-router": "^3.6.5",
+    "vue-template-compiler": "^2.6.14",
+    "vuex": "^3.6.2"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-automator": "^2.0.0",
+    "@dcloudio/uni-cli-shared": "^2.0.0",
+    "@dcloudio/uni-mp-weixin": "^2.0.0",
+    "@dcloudio/uni-template-compiler": "^2.0.0",
+    "@vue/cli-plugin-babel": "~4.5.15",
+    "@vue/cli-service": "~4.5.15",
+    "babel-eslint": "^10.1.0",
+    "eslint": "^6.8.0",
+    "eslint-plugin-vue": "^6.2.2"
+  },
+  "browserslist": [
+    "Android >= 4.4",
+    "iOS >= 8"
+  ],
+  "uni-app": {
+    "scripts": {
+      "mp-weixin": {
+        "title": "医院挂号系统",
+        "output": "dist/dev/mp-weixin"
+      }
+    }
+  }
+}

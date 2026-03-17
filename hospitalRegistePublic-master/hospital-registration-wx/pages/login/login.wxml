@@ -1,0 +1,86 @@
+<!--pages/login/login.wxml-->
+<view class="login-container">
+  <!-- 登录头部 -->
+  <view class="login-header">
+    <image src="/static/hospitalLogo.png" mode="aspectFit" class="login-logo" />
+    <text class="login-title">医院排班系统</text>
+    <text class="login-subtitle">请选择您的角色并登录</text>
+  </view>
+  
+  <!-- 登录内容 -->
+  <view class="login-content">
+    <!-- 角色选择 -->
+    <view class="role-selection">
+      <view 
+        class="role-item {{selectedRole === 'staff' ? 'active' : ''}}" 
+        bindtap="selectRole" 
+        data-role="staff"
+      >
+        <view class="role-icon">👨‍⚕️</view>
+        <view class="role-name">医院职工</view>
+      </view>
+      <view 
+        class="role-item {{selectedRole === 'director' ? 'active' : ''}}" 
+        bindtap="selectRole" 
+        data-role="director"
+      >
+        <view class="role-icon">👩‍💼</view>
+        <view class="role-name">科室主任</view>
+      </view>
+      <view 
+        class="role-item {{selectedRole === 'admin' ? 'active' : ''}}" 
+        bindtap="selectRole" 
+        data-role="admin"
+      >
+        <view class="role-icon">🛠️</view>
+        <view class="role-name">管理员</view>
+      </view>
+    </view>
+    
+    <!-- 登录表单 -->
+    <view class="login-form">
+      <view class="form-item">
+        <view class="form-icon">👤</view>
+        <input 
+          type="text" 
+          placeholder="请输入用户名" 
+          class="form-input" 
+          bindinput="bindUsernameInput"
+        />
+      </view>
+      <view class="form-item">
+        <view class="form-icon">🔒</view>
+        <input 
+          type="password" 
+          placeholder="请输入密码" 
+          class="form-input" 
+          bindinput="bindPasswordInput"
+        />
+      </view>
+      <button 
+        class="login-btn" 
+        bindtap="handleLogin" 
+        disabled="{{!selectedRole || !loginForm.username || !loginForm.password}}"
+      >
+        登录
+      </button>
+    </view>
+    
+    <!-- 测试账号提示 -->
+    <view class="test-account">
+      <view class="test-title">测试账号</view>
+      <view class="test-item">
+        <view class="test-role">医院职工</view>
+        <view class="test-info">用户名: staff | 密码: 123456</view>
+      </view>
+      <view class="test-item">
+        <view class="test-role">科室主任</view>
+        <view class="test-info">用户名: director | 密码: 123456</view>
+      </view>
+      <view class="test-item">
+        <view class="test-role">管理员</view>
+        <view class="test-info">用户名: admin | 密码: 123456</view>
+      </view>
+    </view>
+  </view>
+</view>

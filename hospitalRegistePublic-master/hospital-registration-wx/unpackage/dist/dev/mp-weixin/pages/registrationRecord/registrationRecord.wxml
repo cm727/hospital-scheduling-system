@@ -1,0 +1,57 @@
+<!--pages/registrationRecord/registrationRecord.wxml-->
+<view class="page-container">
+  <!-- 科室选择 -->
+  <view class="department-tabs">
+    <view 
+      wx:for="{{departments}}" 
+      wx:key="id"
+      class="department-tab {{selectedDepartmentId === item.id ? 'active' : ''}}"
+      bindtap="selectDepartment"
+      data-department-id="{{item.id}}"
+    >
+      {{item.name}}
+    </view>
+  </view>
+  
+  <!-- 医生列表 -->
+  <view class="section">
+    <view class="section-title">推荐医生</view>
+    <view class="doctor-list">
+      <view 
+        wx:for="{{doctors}}" 
+        wx:key="id"
+        class="doctor-item"
+        bindtap="selectDoctor"
+        data-doctor="{{item}}"
+      >
+        <image src="{{item.avatar}}" mode="aspectFit" class="doctor-avatar" />
+        <view class="doctor-info">
+          <view class="doctor-name">{{item.name}}</view>
+          <view class="doctor-title">{{item.title}}</view>
+          <view class="doctor-department">{{getDepartmentName(item.departmentId)}}</view>
+        </view>
+        <text class="arrow-icon">›</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 挂号记录 -->
+  <view class="section">
+    <view class="section-title">我的挂号</view>
+    <view class="registration-list">
+      <view 
+        wx:for="{{registrationList}}" 
+        wx:key="id"
+        class="registration-item"
+      >
+        <view class="registration-hospital">{{item.hospitalName}}</view>
+        <view class="registration-doctor">{{item.doctorName}}</view>
+        <view class="registration-time">
+          <text>{{item.date}}</text>
+          <text>{{item.timeSlot}}</text>
+        </view>
+        <view class="registration-status">{{item.status}}</view>
+      </view>
+    </view>
+  </view>
+</view>

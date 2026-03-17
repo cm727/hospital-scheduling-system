@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pipilin.system.mapper.SysDeptMapper">
+    <resultMap type="com.pipilin.common.core.domain.entity.SysDept" id="SysDeptResult">
+        <id property="deptId" column="dept_id" />
+        <result property="parentId" column="parent_id" />
+        <result property="deptName" column="dept_name" />
+        <result property="orderNum" column="order_num" />
+        <result property="leader" column="leader" />
+        <result property="phone" column="phone" />
+        <result property="email" column="email" />
+        <result property="status" column="status" />
+        <result property="delFlag" column="del_flag" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <select id="selectDeptList" parameterType="com.pipilin.common.core.domain.entity.SysDept" resultMap="SysDeptResult">
+        select dept_id, parent_id, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time 
+        from sys_dept
+        where (del_flag = '0' or del_flag is null)
+        <if test="deptName != null and deptName != ''">
+            and dept_name like concat('%', #{deptName}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            and status = #{status}
+        </if>
+        order by order_num asc
+    </select>
+
+    <select id="selectDeptTreeList" parameterType="com.pipilin.common.core.domain.entity.SysDept" resultMap="SysDeptResult">
+        select dept_id, parent_id, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time 
+        from sys_dept
+        where (del_flag = '0' or del_flag is null)
+        order by order_num asc
+    </select>
+
+    <select id="selectDeptById" parameterType="Long" resultMap="SysDeptResult">
+        select dept_id, parent_id, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time 
+        from sys_dept
+        where dept_id = #{deptId} and (del_flag = '0' or del_flag is null)
+    </select>
+
+    <select id="selectDeptByParentId" parameterType="Long" resultMap="SysDeptResult">
+        select dept_id, parent_id, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time 
+        from sys_dept
+        where parent_id = #{parentId} and (del_flag = '0' or del_flag is null)
+        order by order_num asc
+    </select>
+</mapper>

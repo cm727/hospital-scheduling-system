@@ -1,0 +1,10 @@
+com\pipilin\system\domain\SysRoleDept.class
+com\pipilin\system\domain\SysUserOnline.class
+com\pipilin\system\mapper\SysRoleMenuMapper.class
+com\pipilin\system\domain\SysRoleMenu.class
+com\pipilin\system\domain\SysUserPost.class
+com\pipilin\system\mapper\SysRoleDeptMapper.class
+com\pipilin\system\service\IAttendanceStatisticsService.class
+com\pipilin\system\mapper\SysUserPostMapper.class
+com\pipilin\system\domain\SysUserRole.class
+com\pipilin\system\mapper\SysUserRoleMapper.class

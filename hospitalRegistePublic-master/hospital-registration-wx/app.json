@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/registrationRecord/registrationRecord",
+    "pages/schedulingRecord/schedulingRecord",
+    "pages/my/my",
+    "pages/registrationDetail/registrationDetail",
+    "pages/user/info/info",
+    "pages/shiftRequest/shiftRequest",
+    "pages/scheduleFeedback/scheduleFeedback",
+    "pages/shiftApproval/shiftApproval",
+    "pages/customShift/customShift",
+    "pages/schedulePlan/schedulePlan",
+    "pages/admin/hospitalSchedule/hospitalSchedule",
+    "pages/admin/operationLog/operationLog",
+    "pages/admin/userManagement/userManagement",
+    "pages/admin/systemConfig/systemConfig"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1976D2",
+    "navigationBarTitleText": "医院排班系统",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#1976D2",
+    "borderStyle": "black",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/img/h1.png",
+        "selectedIconPath": "static/img/h2.png"
+      },
+      {
+        "pagePath": "pages/schedulingRecord/schedulingRecord",
+        "text": "排班",
+        "iconPath": "static/img/w2.png",
+        "selectedIconPath": "static/img/w2.png"
+      },
+      {
+        "pagePath": "pages/registrationRecord/registrationRecord",
+        "text": "排班",
+        "iconPath": "static/img/m1.png",
+        "selectedIconPath": "static/img/m1.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "static/img/m1.png",
+        "selectedIconPath": "static/img/m1.png"
+      }
+    ]
+  },
+  
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "debug": true,
+  "sitemapLocation": "sitemap.json"
+}

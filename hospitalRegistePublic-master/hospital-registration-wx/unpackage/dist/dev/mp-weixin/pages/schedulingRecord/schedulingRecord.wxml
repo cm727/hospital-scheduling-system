@@ -1,0 +1,74 @@
+<!--pages/schedulingRecord/schedulingRecord.wxml-->
+<view class="page-container">
+  <!-- 状态筛选 -->
+  <view class="status-tabs">
+    <view 
+      wx:for="{{statusList}}" 
+      wx:key="id"
+      class="status-tab {{selectedStatus === item.id ? 'active' : ''}}"
+      bindtap="selectStatus"
+      data-status-id="{{item.id}}"
+    >
+      {{item.name}}
+    </view>
+  </view>
+  
+  <!-- 排班列表 -->
+  <view class="section">
+    <view class="section-title">排班记录</view>
+    <view class="scheduling-list">
+      <view 
+        wx:for="{{schedulingList}}" 
+        wx:key="id"
+        class="scheduling-item"
+      >
+        <view class="scheduling-date">{{item.date}}</view>
+        <view class="scheduling-info">
+          <view class="scheduling-shift">{{item.shiftType}}</view>
+          <view class="scheduling-status {{item.status === '已确认' ? 'status-confirmed' : item.status === '待确认' ? 'status-pending' : 'status-canceled'}}">{{item.status}}</view>
+        </view>
+        <view class="scheduling-action">
+          <button 
+            wx:if="{{item.status === '待确认'}}" 
+            class="btn-primary btn-sm" 
+            bindtap="confirmScheduling"
+            data-scheduling-id="{{item.id}}"
+          >
+            确认排班
+          </button>
+          <button 
+            wx:elif="{{item.status === '已确认'}}" 
+            class="btn-secondary btn-sm" 
+            bindtap="cancelScheduling"
+            data-scheduling-id="{{item.id}}"
+          >
+            取消排班
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 统计信息 -->
+  <view class="section">
+    <view class="section-title">本月统计</view>
+    <view class="statistics">
+      <view class="stat-item">
+        <view class="stat-value">{{monthlyStats.total}}</view>
+        <view class="stat-label">总排班</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{monthlyStats.confirmed}}</view>
+        <view class="stat-label">已确认</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{monthlyStats.pending}}</view>
+        <view class="stat-label">待确认</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{monthlyStats.canceled}}</view>
+        <view class="stat-label">已取消</view>
+      </view>
+    </view>
+  </view>
+</view>

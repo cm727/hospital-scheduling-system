@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pipilin.system.mapper.PSchedulingMapper">
+    <resultMap type="com.pipilin.system.domain.PScheduling" id="PSchedulingResult">
+        <id property="id" column="id" />
+        <result property="sectionId" column="section_id" />
+        <result property="sectionName" column="section_name" />
+        <result property="doctorId" column="doctor_id" />
+        <result property="doctorName" column="doctor_name" />
+        <result property="schedulingDate" column="scheduling_date" />
+        <result property="schedulingTime" column="scheduling_time" />
+        <result property="registrationFee" column="registration_fee" />
+        <result property="maxNumber" column="max_number" />
+        <result property="schedulingTypeId" column="scheduling_type_id" />
+        <result property="schedulingTypeName" column="scheduling_type_name" />
+        <result property="currentNumber" column="current_number" />
+        <result property="status" column="status" />
+        <result property="sectionConfig" column="section_config" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+        <result property="remark" column="remark" />
+    </resultMap>
+
+    <sql id="selectPSchedulingVo">
+        select id, section_id, section_name, doctor_id, doctor_name, scheduling_date, scheduling_time, registration_fee, max_number, scheduling_type_id, scheduling_type_name, current_number, status, section_config, create_by, create_time, update_by, update_time, remark from p_scheduling
+    </sql>
+
+    <select id="selectPSchedulingList" parameterType="com.pipilin.system.domain.PScheduling" resultMap="PSchedulingResult">
+        <include refid="selectPSchedulingVo" />
+        <where>
+            <if test="sectionId != null">and section_id = #{sectionId}</if>
+            <if test="doctorId != null">and doctor_id = #{doctorId}</if>
+            <if test="schedulingDate != null and schedulingDate != ''">and scheduling_date = #{schedulingDate}</if>
+            <if test="schedulingTime != null and schedulingTime != ''">and scheduling_time = #{schedulingTime}</if>
+            <if test="status != null and status != ''">and status = #{status}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectPSchedulingById" parameterType="Long" resultMap="PSchedulingResult">
+        <include refid="selectPSchedulingVo" />
+        where id = #{id}
+    </select>
+
+    <insert id="insertPScheduling" parameterType="com.pipilin.system.domain.PScheduling" useGeneratedKeys="true" keyProperty="id">
+        insert into p_scheduling(
+            section_id,
+            section_name,
+            doctor_id,
+            doctor_name,
+            scheduling_date,
+            scheduling_time,
+            registration_fee,
+            max_number,
+            scheduling_type_id,
+            scheduling_type_name,
+            current_number,
+            status,
+            section_config
+        )values(
+            #{sectionId},
+            #{sectionName},
+            #{doctorId},
+            #{doctorName},
+            #{schedulingDate},
+            #{schedulingTime},
+            #{registrationFee},
+            #{maxNumber},
+            #{schedulingTypeId},
+            #{schedulingTypeName},
+            #{currentNumber},
+            #{status},
+            #{sectionConfig}
+        )
+    </insert>
+
+    <update id="updatePScheduling" parameterType="com.pipilin.system.domain.PScheduling">
+        update p_scheduling
+        <set>
+            <if test="sectionId != null">section_id = #{sectionId},</if>
+            <if test="sectionName != null and sectionName != ''">section_name = #{sectionName},</if>
+            <if test="doctorId != null">doctor_id = #{doctorId},</if>
+            <if test="doctorName != null and doctorName != ''">doctor_name = #{doctorName},</if>
+            <if test="schedulingDate != null and schedulingDate != ''">scheduling_date = #{schedulingDate},</if>
+            <if test="schedulingTime != null and schedulingTime != ''">scheduling_time = #{schedulingTime},</if>
+            <if test="registrationFee != null">registration_fee = #{registrationFee},</if>
+            <if test="maxNumber != null">max_number = #{maxNumber},</if>
+            <if test="schedulingTypeId != null">scheduling_type_id = #{schedulingTypeId},</if>
+            <if test="schedulingTypeName != null and schedulingTypeName != ''">scheduling_type_name = #{schedulingTypeName},</if>
+            <if test="currentNumber != null">current_number = #{currentNumber},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="sectionConfig != null and sectionConfig != ''">section_config = #{sectionConfig},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePSchedulingById" parameterType="Long">
+        delete from p_scheduling where id = #{id}
+    </delete>
+
+    <delete id="deletePSchedulingByIds" parameterType="Long[]">
+        delete from p_scheduling where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
